@@ -250,7 +250,7 @@ footer a:hover { color: var(--primary); }
 .article-header {
     margin-bottom: var(--spacing-xl);
     padding-bottom: var(--spacing-lg);
-    border-bottom: 1px solid rgba(14,165,233,0.1);
+    border-bottom: 1px solid var(--primary);
 }
 .article-header .post-meta { margin-bottom: var(--spacing-sm); }
 .article-header h1 {

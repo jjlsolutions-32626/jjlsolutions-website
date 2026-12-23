@@ -301,6 +301,14 @@
       ]
     }
     </script>
+    <!-- Arriving at a section link (e.g. /#contact): jump instead of animating, since the page is still
+         loading and an animation in progress ends up in the wrong place. Smooth again on first click. -->
+    <script>
+        if (location.hash) {
+            document.documentElement.style.scrollBehavior = 'auto';
+            addEventListener('click', () => { document.documentElement.style.scrollBehavior = ''; }, { once: true, capture: true });
+        }
+    </script>
 </head>
 <body>
     <!-- Skip link for keyboard navigation -->
@@ -664,9 +672,8 @@
         <!-- Contact Section -->
         <section class="contact" id="contact" aria-labelledby="contact-title">
             <div class="container">
-                <h2 id="contact-title">Ready to Optimize Your IT Infrastructure?</h2>
-                <p class="contact-subtitle">Let's discuss how JJL Computer Solutions can help your business thrive</p>
-                <p class="contact-subtitle" style="font-size: 0.95rem; margin-top: -0.5rem;">Use the form below for fastest response</p>
+                <h2 id="contact-title">Let's discuss how JJL Solutions can help</h2>
+                <p class="contact-subtitle" style="margin-top: -0.5rem;">Use the form below for fastest response</p>
                 
                 <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-label="Contact form" id="contactForm">
                     <input type="hidden" name="access_key" value="39e32ac3-1ea6-4f76-8fc1-79b285361b99">
@@ -841,6 +848,9 @@
 
     <!-- Reviews Loading Script -->
     <script>
+        let visitorScrolled = false;
+        ['wheel', 'touchmove', 'keydown'].forEach(type =>
+            addEventListener(type, () => { visitorScrolled = true; }, { once: true, passive: true }));
         (async function loadReviews() {
             try {
                 const response = await fetch('/api/reviews');
@@ -883,6 +893,16 @@
 
                 reviewsGrid.innerHTML = cards;
                 reviewsSection.style.display = 'block';
+
+                // Reviews load late and push the sections below them down. If the visitor
+                // came for one of those (e.g. /#contact), scroll there again.
+                const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+                const scrollToTarget = () => {
+                    if (target && !visitorScrolled) target.scrollIntoView({ behavior: 'instant' });
+                };
+                scrollToTarget();
+                document.fonts.ready.then(scrollToTarget);
+                if (document.readyState !== 'complete') addEventListener('load', scrollToTarget);
             } catch (e) {
                 // Silently fail - section stays hidden
             }

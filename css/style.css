@@ -365,6 +365,7 @@ nav {
 /* Section Styles */
 section {
     padding: clamp(3rem, 8vw, 5rem) var(--spacing-lg);
+    scroll-margin-top: 5rem; /* keep headings clear of the sticky menu */
 }
 
 .section-title {
@@ -557,6 +558,12 @@ section {
     font-size: clamp(1.875rem, 4vw, 2.5rem);
     margin-bottom: var(--spacing-md);
     color: var(--text-primary);
+}
+
+/* Phones: contact heading on two even lines, clear of the taller menu */
+@media (max-width: 700px) {
+    .contact { scroll-margin-top: 7rem; }
+    .contact h2 { font-size: clamp(1.15rem, 5.8vw, 1.875rem); text-wrap: balance; }
 }
 
 .contact-subtitle {
